@@ -1,0 +1,31 @@
+using System;
+using System.Text.Json.Serialization;
+using AmazonAthena.Core.Enum;
+
+namespace AmazonAthena.Models.Enums;
+
+/// <summary>
+/// The system table configuration that was created. Always ALL.
+/// </summary>
+[JsonConverter(typeof(StringEnumConverter<TableName>))]
+public sealed class TableName : OpenStringEnum<TableName>
+{
+    private TableName(string value) : base(value)
+    {
+    }
+
+    public static readonly TableName All = new("ALL");
+
+    public TResult Match<TResult>(Func<TResult> onAll, Func<string, TResult> otherwise) =>
+        this switch
+        {
+            _ when this == All => onAll(),
+            _ => otherwise(Value)
+        };
+
+    public void Match(Action onAll, Action<string> otherwise)
+    {
+        if (this == All) onAll();
+        else otherwise(Value);
+    }
+}
