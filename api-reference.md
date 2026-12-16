@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,27 @@ catch (ApiException<GetCalculationExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculationExecution.GetCalculationExecutionAsResult(
+    new GetCalculationExecutionOperationRequest { XAmzTarget = XAmzTarget.AmazonAthenaGetCalculationExecution });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +90,8 @@ catch (ApiException<GetCalculationExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetCalculationExecutionError](src/AmazonAthena/Errors/GetCalculationExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCalculationExecutionError&gt;&gt; GetCalculationExecutionAsResult(GetCalculationExecutionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +142,30 @@ catch (ApiException<ListCalculationExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculationExecution.ListCalculationExecutionsAsResult(
+    new ListCalculationExecutionsOperationRequest
+    {
+        XAmzTarget = XAmzTargetListCalculationExecutions.AmazonAthenaListCalculationExecutions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +184,8 @@ catch (ApiException<ListCalculationExecutionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListCalculationExecutionsError](src/AmazonAthena/Errors/ListCalculationExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListCalculationExecutionsError&gt;&gt; ListCalculationExecutionsAsResult(ListCalculationExecutionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +236,30 @@ catch (ApiException<StartCalculationExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculationExecution.StartCalculationExecutionAsResult(
+    new StartCalculationExecutionOperationRequest
+    {
+        XAmzTarget = XAmzTargetStartCalculationExecution.AmazonAthenaStartCalculationExecution,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +278,8 @@ catch (ApiException<StartCalculationExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[StartCalculationExecutionError](src/AmazonAthena/Errors/StartCalculationExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartCalculationExecutionError&gt;&gt; StartCalculationExecutionAsResult(StartCalculationExecutionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -255,6 +330,30 @@ catch (ApiException<StopCalculationExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CalculationExecution.StopCalculationExecutionAsResult(
+    new StopCalculationExecutionOperationRequest
+    {
+        XAmzTarget = XAmzTargetStopCalculationExecution.AmazonAthenaStopCalculationExecution,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -273,6 +372,8 @@ catch (ApiException<StopCalculationExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[StopCalculationExecutionError](src/AmazonAthena/Errors/StopCalculationExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopCalculationExecutionError&gt;&gt; StopCalculationExecutionAsResult(StopCalculationExecutionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -327,6 +428,29 @@ catch (ApiException<CancelCapacityReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.CancelCapacityReservationAsResult(new CancelCapacityReservationRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaCapacityReservationApi.AmazonAthenaCancelCapacityReservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -345,6 +469,8 @@ catch (ApiException<CancelCapacityReservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CancelCapacityReservationError](src/AmazonAthena/Errors/CancelCapacityReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelCapacityReservationError&gt;&gt; CancelCapacityReservationAsResult(CancelCapacityReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +521,29 @@ catch (ApiException<CreateCapacityReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.CreateCapacityReservationAsResult(new CreateCapacityReservationRequest
+{
+    XAmzTarget = XAmzTargetCreateCapacityReservation.AmazonAthenaCreateCapacityReservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +562,8 @@ catch (ApiException<CreateCapacityReservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateCapacityReservationError](src/AmazonAthena/Errors/CreateCapacityReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateCapacityReservationError&gt;&gt; CreateCapacityReservationAsResult(CreateCapacityReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -463,6 +614,29 @@ catch (ApiException<DeleteCapacityReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.DeleteCapacityReservationAsResult(new DeleteCapacityReservationRequest
+{
+    XAmzTarget = XAmzTargetDeleteCapacityReservation.AmazonAthenaDeleteCapacityReservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -481,6 +655,8 @@ catch (ApiException<DeleteCapacityReservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteCapacityReservationError](src/AmazonAthena/Errors/DeleteCapacityReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCapacityReservationError&gt;&gt; DeleteCapacityReservationAsResult(DeleteCapacityReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +707,29 @@ catch (ApiException<GetCapacityReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.GetCapacityReservationAsResult(new GetCapacityReservationRequest
+{
+    XAmzTarget = XAmzTargetGetCapacityReservation.AmazonAthenaGetCapacityReservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +748,8 @@ catch (ApiException<GetCapacityReservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetCapacityReservationError](src/AmazonAthena/Errors/GetCapacityReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCapacityReservationError&gt;&gt; GetCapacityReservationAsResult(GetCapacityReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -599,6 +800,29 @@ catch (ApiException<ListCapacityReservationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.ListCapacityReservationsAsResult(new ListCapacityReservationsRequest
+{
+    XAmzTarget = XAmzTargetListCapacityReservations.AmazonAthenaListCapacityReservations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -617,6 +841,8 @@ catch (ApiException<ListCapacityReservationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListCapacityReservationsError](src/AmazonAthena/Errors/ListCapacityReservationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListCapacityReservationsError&gt;&gt; ListCapacityReservationsAsResult(ListCapacityReservationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -667,6 +893,29 @@ catch (ApiException<UpdateCapacityReservationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.CapacityReservationApi.UpdateCapacityReservationAsResult(new UpdateCapacityReservationRequest
+{
+    XAmzTarget = XAmzTargetUpdateCapacityReservation.AmazonAthenaUpdateCapacityReservation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -685,6 +934,8 @@ catch (ApiException<UpdateCapacityReservationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateCapacityReservationError](src/AmazonAthena/Errors/UpdateCapacityReservationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateCapacityReservationError&gt;&gt; UpdateCapacityReservationAsResult(UpdateCapacityReservationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -739,6 +990,29 @@ catch (ApiException<CreateDataCatalogError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataCatalogs.CreateDataCatalogAsResult(new CreateDataCatalogRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaDataCatalogsApi.AmazonAthenaCreateDataCatalog,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -757,6 +1031,8 @@ catch (ApiException<CreateDataCatalogError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateDataCatalogError](src/AmazonAthena/Errors/CreateDataCatalogError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDataCatalogError&gt;&gt; CreateDataCatalogAsResult(CreateDataCatalogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -807,6 +1083,29 @@ catch (ApiException<DeleteDataCatalogError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataCatalogs.DeleteDataCatalogAsResult(new DeleteDataCatalogRequest
+{
+    XAmzTarget = XAmzTargetDeleteDataCatalog.AmazonAthenaDeleteDataCatalog,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -825,6 +1124,8 @@ catch (ApiException<DeleteDataCatalogError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteDataCatalogError](src/AmazonAthena/Errors/DeleteDataCatalogError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDataCatalogError&gt;&gt; DeleteDataCatalogAsResult(DeleteDataCatalogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -875,6 +1176,29 @@ catch (ApiException<GetDataCatalogError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataCatalogs.GetDataCatalogAsResult(new GetDataCatalogRequest
+{
+    XAmzTarget = XAmzTargetGetDataCatalog.AmazonAthenaGetDataCatalog,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -893,6 +1217,8 @@ catch (ApiException<GetDataCatalogError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetDataCatalogError](src/AmazonAthena/Errors/GetDataCatalogError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDataCatalogError&gt;&gt; GetDataCatalogAsResult(GetDataCatalogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -943,6 +1269,29 @@ catch (ApiException<ListDataCatalogsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataCatalogs.ListDataCatalogsAsResult(new ListDataCatalogsRequest
+{
+    XAmzTarget = XAmzTargetListDataCatalogs.AmazonAthenaListDataCatalogs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -961,6 +1310,8 @@ catch (ApiException<ListDataCatalogsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListDataCatalogsError](src/AmazonAthena/Errors/ListDataCatalogsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDataCatalogsError&gt;&gt; ListDataCatalogsAsResult(ListDataCatalogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1011,6 +1362,29 @@ catch (ApiException<UpdateDataCatalogError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataCatalogs.UpdateDataCatalogAsResult(new UpdateDataCatalogRequest
+{
+    XAmzTarget = XAmzTargetUpdateDataCatalog.AmazonAthenaUpdateDataCatalog,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1029,6 +1403,8 @@ catch (ApiException<UpdateDataCatalogError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateDataCatalogError](src/AmazonAthena/Errors/UpdateDataCatalogError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateDataCatalogError&gt;&gt; UpdateDataCatalogAsResult(UpdateDataCatalogRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1083,6 +1459,29 @@ catch (ApiException<GetDatabaseError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Databases.GetDatabaseAsResult(new GetDatabaseRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaDatabasesApi.AmazonAthenaGetDatabase,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1101,6 +1500,8 @@ catch (ApiException<GetDatabaseError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetDatabaseError](src/AmazonAthena/Errors/GetDatabaseError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetDatabaseError&gt;&gt; GetDatabaseAsResult(GetDatabaseRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1151,6 +1552,29 @@ catch (ApiException<ListDatabasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Databases.ListDatabasesAsResult(new ListDatabasesRequest
+{
+    XAmzTarget = XAmzTargetListDatabases.AmazonAthenaListDatabases,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1169,6 +1593,8 @@ catch (ApiException<ListDatabasesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListDatabasesError](src/AmazonAthena/Errors/ListDatabasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListDatabasesError&gt;&gt; ListDatabasesAsResult(ListDatabasesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1223,6 +1649,29 @@ catch (ApiException<BatchGetNamedQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.BatchGetNamedQueryAsResult(new BatchGetNamedQueryRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaNamedQueriesApi.AmazonAthenaBatchGetNamedQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1241,6 +1690,8 @@ catch (ApiException<BatchGetNamedQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[BatchGetNamedQueryError](src/AmazonAthena/Errors/BatchGetNamedQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetNamedQueryError&gt;&gt; BatchGetNamedQueryAsResult(BatchGetNamedQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1291,6 +1742,29 @@ catch (ApiException<CreateNamedQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.CreateNamedQueryAsResult(new CreateNamedQueryRequest
+{
+    XAmzTarget = XAmzTargetCreateNamedQuery.AmazonAthenaCreateNamedQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1309,6 +1783,8 @@ catch (ApiException<CreateNamedQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateNamedQueryError](src/AmazonAthena/Errors/CreateNamedQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateNamedQueryError&gt;&gt; CreateNamedQueryAsResult(CreateNamedQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1359,6 +1835,29 @@ catch (ApiException<DeleteNamedQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.DeleteNamedQueryAsResult(new DeleteNamedQueryRequest
+{
+    XAmzTarget = XAmzTargetDeleteNamedQuery.AmazonAthenaDeleteNamedQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1377,6 +1876,8 @@ catch (ApiException<DeleteNamedQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteNamedQueryError](src/AmazonAthena/Errors/DeleteNamedQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteNamedQueryError&gt;&gt; DeleteNamedQueryAsResult(DeleteNamedQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1427,6 +1928,29 @@ catch (ApiException<GetNamedQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.GetNamedQueryAsResult(new GetNamedQueryRequest
+{
+    XAmzTarget = XAmzTargetGetNamedQuery.AmazonAthenaGetNamedQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1445,6 +1969,8 @@ catch (ApiException<GetNamedQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetNamedQueryError](src/AmazonAthena/Errors/GetNamedQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetNamedQueryError&gt;&gt; GetNamedQueryAsResult(GetNamedQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1495,6 +2021,29 @@ catch (ApiException<ListNamedQueriesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.ListNamedQueriesAsResult(new ListNamedQueriesRequest
+{
+    XAmzTarget = XAmzTargetListNamedQueries.AmazonAthenaListNamedQueries,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1513,6 +2062,8 @@ catch (ApiException<ListNamedQueriesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListNamedQueriesError](src/AmazonAthena/Errors/ListNamedQueriesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListNamedQueriesError&gt;&gt; ListNamedQueriesAsResult(ListNamedQueriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1563,6 +2114,29 @@ catch (ApiException<UpdateNamedQueryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NamedQueries.UpdateNamedQueryAsResult(new UpdateNamedQueryRequest
+{
+    XAmzTarget = XAmzTargetUpdateNamedQuery.AmazonAthenaUpdateNamedQuery,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1581,6 +2155,8 @@ catch (ApiException<UpdateNamedQueryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateNamedQueryError](src/AmazonAthena/Errors/UpdateNamedQueryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateNamedQueryError&gt;&gt; UpdateNamedQueryAsResult(UpdateNamedQueryRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1635,6 +2211,29 @@ catch (ApiException<CreateNotebookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notebook.CreateNotebookAsResult(new CreateNotebookRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaNotebookApi.AmazonAthenaCreateNotebook,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1653,6 +2252,8 @@ catch (ApiException<CreateNotebookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateNotebookError](src/AmazonAthena/Errors/CreateNotebookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateNotebookError&gt;&gt; CreateNotebookAsResult(CreateNotebookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1703,6 +2304,29 @@ catch (ApiException<DeleteNotebookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notebook.DeleteNotebookAsResult(new DeleteNotebookRequest
+{
+    XAmzTarget = XAmzTargetDeleteNotebook.AmazonAthenaDeleteNotebook,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1721,6 +2345,8 @@ catch (ApiException<DeleteNotebookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteNotebookError](src/AmazonAthena/Errors/DeleteNotebookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteNotebookError&gt;&gt; DeleteNotebookAsResult(DeleteNotebookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1771,6 +2397,29 @@ catch (ApiException<ExportNotebookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notebook.ExportNotebookAsResult(new ExportNotebookRequest
+{
+    XAmzTarget = XAmzTargetExportNotebook.AmazonAthenaExportNotebook,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1789,6 +2438,8 @@ catch (ApiException<ExportNotebookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ExportNotebookError](src/AmazonAthena/Errors/ExportNotebookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExportNotebookError&gt;&gt; ExportNotebookAsResult(ExportNotebookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1839,6 +2490,29 @@ catch (ApiException<ImportNotebookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notebook.ImportNotebookAsResult(new ImportNotebookRequest
+{
+    XAmzTarget = XAmzTargetImportNotebook.AmazonAthenaImportNotebook,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1857,6 +2531,8 @@ catch (ApiException<ImportNotebookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ImportNotebookError](src/AmazonAthena/Errors/ImportNotebookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ImportNotebookError&gt;&gt; ImportNotebookAsResult(ImportNotebookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1907,6 +2583,29 @@ catch (ApiException<UpdateNotebookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Notebook.UpdateNotebookAsResult(new UpdateNotebookRequest
+{
+    XAmzTarget = XAmzTargetUpdateNotebook.AmazonAthenaUpdateNotebook,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1925,6 +2624,8 @@ catch (ApiException<UpdateNotebookError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateNotebookError](src/AmazonAthena/Errors/UpdateNotebookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateNotebookError&gt;&gt; UpdateNotebookAsResult(UpdateNotebookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1979,6 +2680,29 @@ catch (ApiException<GetNotebookMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookMetadataApi.GetNotebookMetadataAsResult(new GetNotebookMetadataRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaNotebookMetadataApi.AmazonAthenaGetNotebookMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1997,6 +2721,8 @@ catch (ApiException<GetNotebookMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetNotebookMetadataError](src/AmazonAthena/Errors/GetNotebookMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetNotebookMetadataError&gt;&gt; GetNotebookMetadataAsResult(GetNotebookMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2047,6 +2773,29 @@ catch (ApiException<ListNotebookMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookMetadataApi.ListNotebookMetadataAsResult(new ListNotebookMetadataRequest
+{
+    XAmzTarget = XAmzTargetListNotebookMetadata.AmazonAthenaListNotebookMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2065,6 +2814,8 @@ catch (ApiException<ListNotebookMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListNotebookMetadataError](src/AmazonAthena/Errors/ListNotebookMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListNotebookMetadataError&gt;&gt; ListNotebookMetadataAsResult(ListNotebookMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2115,6 +2866,29 @@ catch (ApiException<UpdateNotebookMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.NotebookMetadataApi.UpdateNotebookMetadataAsResult(new UpdateNotebookMetadataRequest
+{
+    XAmzTarget = XAmzTargetUpdateNotebookMetadata.AmazonAthenaUpdateNotebookMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2133,6 +2907,8 @@ catch (ApiException<UpdateNotebookMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateNotebookMetadataError](src/AmazonAthena/Errors/UpdateNotebookMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateNotebookMetadataError&gt;&gt; UpdateNotebookMetadataAsResult(UpdateNotebookMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2187,6 +2963,29 @@ catch (ApiException<CreatePresignedNotebookUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreatePresignedNotebookUrlAsResult(new CreatePresignedNotebookUrlOperationRequest
+{
+    XAmzTarget = XAmzTargetCreatePresignedNotebookUrl.AmazonAthenaCreatePresignedNotebookUrl,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2205,6 +3004,8 @@ catch (ApiException<CreatePresignedNotebookUrlError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreatePresignedNotebookUrlError](src/AmazonAthena/Errors/CreatePresignedNotebookUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePresignedNotebookUrlError&gt;&gt; CreatePresignedNotebookUrlAsResult(CreatePresignedNotebookUrlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2255,6 +3056,29 @@ catch (ApiException<GetCalculationExecutionCodeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCalculationExecutionCodeAsResult(new GetCalculationExecutionCodeOperationRequest
+{
+    XAmzTarget = XAmzTargetGetCalculationExecutionCode.AmazonAthenaGetCalculationExecutionCode,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2273,6 +3097,8 @@ catch (ApiException<GetCalculationExecutionCodeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetCalculationExecutionCodeError](src/AmazonAthena/Errors/GetCalculationExecutionCodeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCalculationExecutionCodeError&gt;&gt; GetCalculationExecutionCodeAsResult(GetCalculationExecutionCodeOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2323,6 +3149,30 @@ catch (ApiException<GetCalculationExecutionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCalculationExecutionStatusAsResult(
+    new GetCalculationExecutionStatusOperationRequest
+    {
+        XAmzTarget = XAmzTargetGetCalculationExecutionStatus.AmazonAthenaGetCalculationExecutionStatus,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2341,6 +3191,8 @@ catch (ApiException<GetCalculationExecutionStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetCalculationExecutionStatusError](src/AmazonAthena/Errors/GetCalculationExecutionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCalculationExecutionStatusError&gt;&gt; GetCalculationExecutionStatusAsResult(GetCalculationExecutionStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2391,6 +3243,30 @@ catch (ApiException<GetCapacityAssignmentConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetCapacityAssignmentConfigurationAsResult(
+    new GetCapacityAssignmentConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetGetCapacityAssignmentConfiguration.AmazonAthenaGetCapacityAssignmentConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2409,6 +3285,8 @@ catch (ApiException<GetCapacityAssignmentConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetCapacityAssignmentConfigurationError](src/AmazonAthena/Errors/GetCapacityAssignmentConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetCapacityAssignmentConfigurationError&gt;&gt; GetCapacityAssignmentConfigurationAsResult(GetCapacityAssignmentConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2459,6 +3337,29 @@ catch (ApiException<GetQueryResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryResultsAsResult(new GetQueryResultsRequest
+{
+    XAmzTarget = XAmzTargetGetQueryResults.AmazonAthenaGetQueryResults,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2477,6 +3378,8 @@ catch (ApiException<GetQueryResultsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetQueryResultsError](src/AmazonAthena/Errors/GetQueryResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryResultsError&gt;&gt; GetQueryResultsAsResult(GetQueryResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2527,6 +3430,29 @@ catch (ApiException<GetQueryRuntimeStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetQueryRuntimeStatisticsAsResult(new GetQueryRuntimeStatisticsRequest
+{
+    XAmzTarget = XAmzTargetGetQueryRuntimeStatistics.AmazonAthenaGetQueryRuntimeStatistics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2545,6 +3471,8 @@ catch (ApiException<GetQueryRuntimeStatisticsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetQueryRuntimeStatisticsError](src/AmazonAthena/Errors/GetQueryRuntimeStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryRuntimeStatisticsError&gt;&gt; GetQueryRuntimeStatisticsAsResult(GetQueryRuntimeStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2595,6 +3523,29 @@ catch (ApiException<GetResourceDashboardError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetResourceDashboardAsResult(new GetResourceDashboardOperationRequest
+{
+    XAmzTarget = XAmzTargetGetResourceDashboard.AmazonAthenaGetResourceDashboard,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2613,6 +3564,8 @@ catch (ApiException<GetResourceDashboardError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetResourceDashboardError](src/AmazonAthena/Errors/GetResourceDashboardError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetResourceDashboardError&gt;&gt; GetResourceDashboardAsResult(GetResourceDashboardOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2663,6 +3616,29 @@ catch (ApiException<GetSessionEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSessionEndpointAsResult(new GetSessionEndpointOperationRequest
+{
+    XAmzTarget = XAmzTargetGetSessionEndpoint.AmazonAthenaGetSessionEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2681,6 +3657,8 @@ catch (ApiException<GetSessionEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetSessionEndpointError](src/AmazonAthena/Errors/GetSessionEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionEndpointError&gt;&gt; GetSessionEndpointAsResult(GetSessionEndpointOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2731,6 +3709,29 @@ catch (ApiException<GetSessionStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetSessionStatusAsResult(new GetSessionStatusOperationRequest
+{
+    XAmzTarget = XAmzTargetGetSessionStatus.AmazonAthenaGetSessionStatus,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2749,6 +3750,8 @@ catch (ApiException<GetSessionStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetSessionStatusError](src/AmazonAthena/Errors/GetSessionStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionStatusError&gt;&gt; GetSessionStatusAsResult(GetSessionStatusOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2799,6 +3802,29 @@ catch (ApiException<ListApplicationDpuSizesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListApplicationDpuSizesAsResult(new ListApplicationDpuSizesRequest
+{
+    XAmzTarget = XAmzTargetListApplicationDpuSizes.AmazonAthenaListApplicationDpuSizes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2817,6 +3843,8 @@ catch (ApiException<ListApplicationDpuSizesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListApplicationDpuSizesError](src/AmazonAthena/Errors/ListApplicationDpuSizesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListApplicationDpuSizesError&gt;&gt; ListApplicationDpuSizesAsResult(ListApplicationDpuSizesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2867,6 +3895,29 @@ catch (ApiException<ListEngineVersionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListEngineVersionsAsResult(new ListEngineVersionsRequest
+{
+    XAmzTarget = XAmzTargetListEngineVersions.AmazonAthenaListEngineVersions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2885,6 +3936,8 @@ catch (ApiException<ListEngineVersionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListEngineVersionsError](src/AmazonAthena/Errors/ListEngineVersionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListEngineVersionsError&gt;&gt; ListEngineVersionsAsResult(ListEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2935,6 +3988,29 @@ catch (ApiException<ListExecutorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListExecutorsAsResult(new ListExecutorsOperationRequest
+{
+    XAmzTarget = XAmzTargetListExecutors.AmazonAthenaListExecutors,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2953,6 +4029,8 @@ catch (ApiException<ListExecutorsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListExecutorsError](src/AmazonAthena/Errors/ListExecutorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListExecutorsError&gt;&gt; ListExecutorsAsResult(ListExecutorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3003,6 +4081,29 @@ catch (ApiException<ListNotebookSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListNotebookSessionsAsResult(new ListNotebookSessionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListNotebookSessions.AmazonAthenaListNotebookSessions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3021,6 +4122,8 @@ catch (ApiException<ListNotebookSessionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListNotebookSessionsError](src/AmazonAthena/Errors/ListNotebookSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListNotebookSessionsError&gt;&gt; ListNotebookSessionsAsResult(ListNotebookSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3071,6 +4174,29 @@ catch (ApiException<ListSystemTableStatusesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListSystemTableStatusesAsResult(new ListSystemTableStatusesRequest
+{
+    XAmzTarget = XAmzTargetListSystemTableStatuses.AmazonAthenaListSystemTableStatuses,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3089,6 +4215,8 @@ catch (ApiException<ListSystemTableStatusesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListSystemTableStatusesError](src/AmazonAthena/Errors/ListSystemTableStatusesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSystemTableStatusesError&gt;&gt; ListSystemTableStatusesAsResult(ListSystemTableStatusesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3139,6 +4267,30 @@ catch (ApiException<PutCapacityAssignmentConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.PutCapacityAssignmentConfigurationAsResult(
+    new PutCapacityAssignmentConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetPutCapacityAssignmentConfiguration.AmazonAthenaPutCapacityAssignmentConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3157,6 +4309,8 @@ catch (ApiException<PutCapacityAssignmentConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[PutCapacityAssignmentConfigurationError](src/AmazonAthena/Errors/PutCapacityAssignmentConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, PutCapacityAssignmentConfigurationError&gt;&gt; PutCapacityAssignmentConfigurationAsResult(PutCapacityAssignmentConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3207,6 +4361,29 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TagResourceAsResult(new TagResourceRequest
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonAthenaTagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3225,6 +4402,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonAthena/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3275,6 +4454,29 @@ catch (ApiException<TerminateSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.TerminateSessionAsResult(new TerminateSessionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaOperationsApi.AmazonAthenaTerminateSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3293,6 +4495,8 @@ catch (ApiException<TerminateSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[TerminateSessionError](src/AmazonAthena/Errors/TerminateSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TerminateSessionError&gt;&gt; TerminateSessionAsResult(TerminateSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3343,6 +4547,29 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UntagResourceAsResult(new UntagResourceRequest
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonAthenaUntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3361,6 +4588,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonAthena/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3415,6 +4644,29 @@ catch (ApiException<BatchGetPreparedStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.BatchGetPreparedStatementAsResult(new BatchGetPreparedStatementRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaPreparedStatementsApi.AmazonAthenaBatchGetPreparedStatement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3433,6 +4685,8 @@ catch (ApiException<BatchGetPreparedStatementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[BatchGetPreparedStatementError](src/AmazonAthena/Errors/BatchGetPreparedStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetPreparedStatementError&gt;&gt; BatchGetPreparedStatementAsResult(BatchGetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3483,6 +4737,29 @@ catch (ApiException<CreatePreparedStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.CreatePreparedStatementAsResult(new CreatePreparedStatementRequest
+{
+    XAmzTarget = XAmzTargetCreatePreparedStatement.AmazonAthenaCreatePreparedStatement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3501,6 +4778,8 @@ catch (ApiException<CreatePreparedStatementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreatePreparedStatementError](src/AmazonAthena/Errors/CreatePreparedStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreatePreparedStatementError&gt;&gt; CreatePreparedStatementAsResult(CreatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3551,6 +4830,29 @@ catch (ApiException<DeletePreparedStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.DeletePreparedStatementAsResult(new DeletePreparedStatementRequest
+{
+    XAmzTarget = XAmzTargetDeletePreparedStatement.AmazonAthenaDeletePreparedStatement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3569,6 +4871,8 @@ catch (ApiException<DeletePreparedStatementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeletePreparedStatementError](src/AmazonAthena/Errors/DeletePreparedStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeletePreparedStatementError&gt;&gt; DeletePreparedStatementAsResult(DeletePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3619,6 +4923,29 @@ catch (ApiException<GetPreparedStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.GetPreparedStatementAsResult(new GetPreparedStatementRequest
+{
+    XAmzTarget = XAmzTargetGetPreparedStatement.AmazonAthenaGetPreparedStatement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3637,6 +4964,8 @@ catch (ApiException<GetPreparedStatementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetPreparedStatementError](src/AmazonAthena/Errors/GetPreparedStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetPreparedStatementError&gt;&gt; GetPreparedStatementAsResult(GetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3687,6 +5016,29 @@ catch (ApiException<ListPreparedStatementsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.ListPreparedStatementsAsResult(new ListPreparedStatementsRequest
+{
+    XAmzTarget = XAmzTargetListPreparedStatements.AmazonAthenaListPreparedStatements,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3705,6 +5057,8 @@ catch (ApiException<ListPreparedStatementsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListPreparedStatementsError](src/AmazonAthena/Errors/ListPreparedStatementsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListPreparedStatementsError&gt;&gt; ListPreparedStatementsAsResult(ListPreparedStatementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3755,6 +5109,29 @@ catch (ApiException<UpdatePreparedStatementError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.PreparedStatements.UpdatePreparedStatementAsResult(new UpdatePreparedStatementRequest
+{
+    XAmzTarget = XAmzTargetUpdatePreparedStatement.AmazonAthenaUpdatePreparedStatement,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3773,6 +5150,8 @@ catch (ApiException<UpdatePreparedStatementError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdatePreparedStatementError](src/AmazonAthena/Errors/UpdatePreparedStatementError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdatePreparedStatementError&gt;&gt; UpdatePreparedStatementAsResult(UpdatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3827,6 +5206,29 @@ catch (ApiException<BatchGetQueryExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.BatchGetQueryExecutionAsResult(new BatchGetQueryExecutionRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaQueryExecutionsApi.AmazonAthenaBatchGetQueryExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3845,6 +5247,8 @@ catch (ApiException<BatchGetQueryExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[BatchGetQueryExecutionError](src/AmazonAthena/Errors/BatchGetQueryExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchGetQueryExecutionError&gt;&gt; BatchGetQueryExecutionAsResult(BatchGetQueryExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3895,6 +5299,29 @@ catch (ApiException<GetQueryExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.GetQueryExecutionAsResult(new GetQueryExecutionRequest
+{
+    XAmzTarget = XAmzTargetGetQueryExecution.AmazonAthenaGetQueryExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3913,6 +5340,8 @@ catch (ApiException<GetQueryExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetQueryExecutionError](src/AmazonAthena/Errors/GetQueryExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryExecutionError&gt;&gt; GetQueryExecutionAsResult(GetQueryExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3963,6 +5392,29 @@ catch (ApiException<GetQueryResults2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.GetQueryResults2AsResult(new GetQueryResults2Request
+{
+    XAmzTarget = XAmzTargetGetQueryResults.AmazonAthenaGetQueryResults,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3981,6 +5433,8 @@ catch (ApiException<GetQueryResults2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetQueryResults2Error](src/AmazonAthena/Errors/GetQueryResults2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryResults2Error&gt;&gt; GetQueryResults2AsResult(GetQueryResults2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4031,6 +5485,29 @@ catch (ApiException<GetQueryRuntimeStatistics2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.GetQueryRuntimeStatistics2AsResult(new GetQueryRuntimeStatistics2Request
+{
+    XAmzTarget = XAmzTargetGetQueryRuntimeStatistics.AmazonAthenaGetQueryRuntimeStatistics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4049,6 +5526,8 @@ catch (ApiException<GetQueryRuntimeStatistics2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetQueryRuntimeStatistics2Error](src/AmazonAthena/Errors/GetQueryRuntimeStatistics2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetQueryRuntimeStatistics2Error&gt;&gt; GetQueryRuntimeStatistics2AsResult(GetQueryRuntimeStatistics2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4099,6 +5578,29 @@ catch (ApiException<ListQueryExecutionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.ListQueryExecutionsAsResult(new ListQueryExecutionsRequest
+{
+    XAmzTarget = XAmzTargetListQueryExecutions.AmazonAthenaListQueryExecutions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4117,6 +5619,8 @@ catch (ApiException<ListQueryExecutionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListQueryExecutionsError](src/AmazonAthena/Errors/ListQueryExecutionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListQueryExecutionsError&gt;&gt; ListQueryExecutionsAsResult(ListQueryExecutionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4167,6 +5671,29 @@ catch (ApiException<StartQueryExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.StartQueryExecutionAsResult(new StartQueryExecutionRequest
+{
+    XAmzTarget = XAmzTargetStartQueryExecution.AmazonAthenaStartQueryExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4185,6 +5712,8 @@ catch (ApiException<StartQueryExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[StartQueryExecutionError](src/AmazonAthena/Errors/StartQueryExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartQueryExecutionError&gt;&gt; StartQueryExecutionAsResult(StartQueryExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4235,6 +5764,29 @@ catch (ApiException<StopQueryExecutionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.QueryExecutions.StopQueryExecutionAsResult(new StopQueryExecutionRequest
+{
+    XAmzTarget = XAmzTargetStopQueryExecution.AmazonAthenaStopQueryExecution,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4253,6 +5805,8 @@ catch (ApiException<StopQueryExecutionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[StopQueryExecutionError](src/AmazonAthena/Errors/StopQueryExecutionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopQueryExecutionError&gt;&gt; StopQueryExecutionAsResult(StopQueryExecutionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4307,6 +5861,29 @@ catch (ApiException<GetSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Session.GetSessionAsResult(new GetSessionOperationRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaSessionApi.AmazonAthenaGetSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4325,6 +5902,8 @@ catch (ApiException<GetSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetSessionError](src/AmazonAthena/Errors/GetSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSessionError&gt;&gt; GetSessionAsResult(GetSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4375,6 +5954,29 @@ catch (ApiException<ListSessionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Session.ListSessionsAsResult(new ListSessionsOperationRequest
+{
+    XAmzTarget = XAmzTargetListSessions.AmazonAthenaListSessions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4393,6 +5995,8 @@ catch (ApiException<ListSessionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListSessionsError](src/AmazonAthena/Errors/ListSessionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListSessionsError&gt;&gt; ListSessionsAsResult(ListSessionsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4443,6 +6047,29 @@ catch (ApiException<StartSessionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Session.StartSessionAsResult(new StartSessionOperationRequest
+{
+    XAmzTarget = XAmzTargetStartSession.AmazonAthenaStartSession,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4461,6 +6088,8 @@ catch (ApiException<StartSessionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[StartSessionError](src/AmazonAthena/Errors/StartSessionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartSessionError&gt;&gt; StartSessionAsResult(StartSessionOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4515,6 +6144,30 @@ catch (ApiException<CreateSystemTableConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemTableConfiguration.CreateSystemTableConfigurationAsResult(
+    new CreateSystemTableConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetAmazonAthenaSystemTableConfigurationApi.AmazonAthenaCreateSystemTableConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4533,6 +6186,8 @@ catch (ApiException<CreateSystemTableConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateSystemTableConfigurationError](src/AmazonAthena/Errors/CreateSystemTableConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateSystemTableConfigurationError&gt;&gt; CreateSystemTableConfigurationAsResult(CreateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4583,6 +6238,30 @@ catch (ApiException<DeleteSystemTableConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemTableConfiguration.DeleteSystemTableConfigurationAsResult(
+    new DeleteSystemTableConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteSystemTableConfiguration.AmazonAthenaDeleteSystemTableConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4601,6 +6280,8 @@ catch (ApiException<DeleteSystemTableConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteSystemTableConfigurationError](src/AmazonAthena/Errors/DeleteSystemTableConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteSystemTableConfigurationError&gt;&gt; DeleteSystemTableConfigurationAsResult(DeleteSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4651,6 +6332,30 @@ catch (ApiException<GetSystemTableConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemTableConfiguration.GetSystemTableConfigurationAsResult(
+    new GetSystemTableConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetGetSystemTableConfiguration.AmazonAthenaGetSystemTableConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4669,6 +6374,8 @@ catch (ApiException<GetSystemTableConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetSystemTableConfigurationError](src/AmazonAthena/Errors/GetSystemTableConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetSystemTableConfigurationError&gt;&gt; GetSystemTableConfigurationAsResult(GetSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4719,6 +6426,30 @@ catch (ApiException<UpdateSystemTableConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SystemTableConfiguration.UpdateSystemTableConfigurationAsResult(
+    new UpdateSystemTableConfigurationRequest
+    {
+        XAmzTarget = XAmzTargetUpdateSystemTableConfiguration.AmazonAthenaUpdateSystemTableConfiguration,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4737,6 +6468,8 @@ catch (ApiException<UpdateSystemTableConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateSystemTableConfigurationError](src/AmazonAthena/Errors/UpdateSystemTableConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSystemTableConfigurationError&gt;&gt; UpdateSystemTableConfigurationAsResult(UpdateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4791,6 +6524,29 @@ catch (ApiException<GetTableMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TableMetadataApi.GetTableMetadataAsResult(new GetTableMetadataRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaTableMetadataApi.AmazonAthenaGetTableMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4809,6 +6565,8 @@ catch (ApiException<GetTableMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetTableMetadataError](src/AmazonAthena/Errors/GetTableMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetTableMetadataError&gt;&gt; GetTableMetadataAsResult(GetTableMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4859,6 +6617,29 @@ catch (ApiException<ListTableMetadataError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.TableMetadataApi.ListTableMetadataAsResult(new ListTableMetadataRequest
+{
+    XAmzTarget = XAmzTargetListTableMetadata.AmazonAthenaListTableMetadata,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4877,6 +6658,8 @@ catch (ApiException<ListTableMetadataError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListTableMetadataError](src/AmazonAthena/Errors/ListTableMetadataError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTableMetadataError&gt;&gt; ListTableMetadataAsResult(ListTableMetadataRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4931,6 +6714,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaTagsApi.AmazonAthenaListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4949,6 +6755,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonAthena/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4999,6 +6807,29 @@ catch (ApiException<TagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResource2AsResult(new TagResource2Request
+{
+    XAmzTarget = XAmzTargetTagResource.AmazonAthenaTagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5017,6 +6848,8 @@ catch (ApiException<TagResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[TagResource2Error](src/AmazonAthena/Errors/TagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TagResource2Error&gt;&gt; TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5067,6 +6900,29 @@ catch (ApiException<UntagResource2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResource2AsResult(new UntagResource2Request
+{
+    XAmzTarget = XAmzTargetUntagResource.AmazonAthenaUntagResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5085,6 +6941,8 @@ catch (ApiException<UntagResource2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UntagResource2Error](src/AmazonAthena/Errors/UntagResource2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UntagResource2Error&gt;&gt; UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5139,6 +6997,29 @@ catch (ApiException<CreateWorkGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkGroups.CreateWorkGroupAsResult(new CreateWorkGroupRequest
+{
+    XAmzTarget = XAmzTargetAmazonAthenaWorkGroupsApi.AmazonAthenaCreateWorkGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5157,6 +7038,8 @@ catch (ApiException<CreateWorkGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[CreateWorkGroupError](src/AmazonAthena/Errors/CreateWorkGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateWorkGroupError&gt;&gt; CreateWorkGroupAsResult(CreateWorkGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5207,6 +7090,29 @@ catch (ApiException<DeleteWorkGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkGroups.DeleteWorkGroupAsResult(new DeleteWorkGroupRequest
+{
+    XAmzTarget = XAmzTargetDeleteWorkGroup.AmazonAthenaDeleteWorkGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5225,6 +7131,8 @@ catch (ApiException<DeleteWorkGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[DeleteWorkGroupError](src/AmazonAthena/Errors/DeleteWorkGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteWorkGroupError&gt;&gt; DeleteWorkGroupAsResult(DeleteWorkGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5275,6 +7183,29 @@ catch (ApiException<GetWorkGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkGroups.GetWorkGroupAsResult(new GetWorkGroupRequest
+{
+    XAmzTarget = XAmzTargetGetWorkGroup.AmazonAthenaGetWorkGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5293,6 +7224,8 @@ catch (ApiException<GetWorkGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[GetWorkGroupError](src/AmazonAthena/Errors/GetWorkGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetWorkGroupError&gt;&gt; GetWorkGroupAsResult(GetWorkGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5343,6 +7276,29 @@ catch (ApiException<ListWorkGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkGroups.ListWorkGroupsAsResult(new ListWorkGroupsRequest
+{
+    XAmzTarget = XAmzTargetListWorkGroups.AmazonAthenaListWorkGroups,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5361,6 +7317,8 @@ catch (ApiException<ListWorkGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[ListWorkGroupsError](src/AmazonAthena/Errors/ListWorkGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListWorkGroupsError&gt;&gt; ListWorkGroupsAsResult(ListWorkGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5411,6 +7369,29 @@ catch (ApiException<UpdateWorkGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WorkGroups.UpdateWorkGroupAsResult(new UpdateWorkGroupRequest
+{
+    XAmzTarget = XAmzTargetUpdateWorkGroup.AmazonAthenaUpdateWorkGroup,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5429,6 +7410,8 @@ catch (ApiException<UpdateWorkGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonAthena/Core/Exceptions/ApiException.cs)&lt;[UpdateWorkGroupError](src/AmazonAthena/Errors/UpdateWorkGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateWorkGroupError&gt;&gt; UpdateWorkGroupAsResult(UpdateWorkGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

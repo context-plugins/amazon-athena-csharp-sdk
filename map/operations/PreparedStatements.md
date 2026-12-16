@@ -12,6 +12,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `BatchGetPreparedStatement(BatchGetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchGetPreparedStatementError>> BatchGetPreparedStatementAsResult(BatchGetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchGetPreparedStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `CreatePreparedStatement(CreatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreatePreparedStatementError>> CreatePreparedStatementAsResult(CreatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreatePreparedStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `DeletePreparedStatement(DeletePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeletePreparedStatementError>> DeletePreparedStatementAsResult(DeletePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeletePreparedStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `GetPreparedStatement(GetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetPreparedStatementError>> GetPreparedStatementAsResult(GetPreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetPreparedStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `ListPreparedStatements(ListPreparedStatementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListPreparedStatementsError>> ListPreparedStatementsAsResult(ListPreparedStatementsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListPreparedStatementsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.PreparedStatements` · Source: `src/AmazonAthena/Api/PreparedS
 - **Signature**: `UpdatePreparedStatement(UpdatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdatePreparedStatementError>> UpdatePreparedStatementAsResult(UpdatePreparedStatementRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdatePreparedStatementError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

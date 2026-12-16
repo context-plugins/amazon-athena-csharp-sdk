@@ -12,6 +12,7 @@ Accessor: `client.Tags` · Source: `src/AmazonAthena/Api/Tags.cs` · 3 operation
 - **Signature**: `ListTagsForResource(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Tags` · Source: `src/AmazonAthena/Api/Tags.cs` · 3 operation
 - **Signature**: `TagResource2(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TagResource2Error>> TagResource2AsResult(TagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.Tags` · Source: `src/AmazonAthena/Api/Tags.cs` · 3 operation
 - **Signature**: `UntagResource2(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UntagResource2Error>> UntagResource2AsResult(UntagResource2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UntagResource2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

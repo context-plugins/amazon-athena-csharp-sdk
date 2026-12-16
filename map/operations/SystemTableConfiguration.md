@@ -12,6 +12,7 @@ Accessor: `client.SystemTableConfiguration` · Source: `src/AmazonAthena/Api/Sys
 - **Signature**: `CreateSystemTableConfiguration(CreateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateSystemTableConfigurationError>> CreateSystemTableConfigurationAsResult(CreateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateSystemTableConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.SystemTableConfiguration` · Source: `src/AmazonAthena/Api/Sys
 - **Signature**: `DeleteSystemTableConfiguration(DeleteSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteSystemTableConfigurationError>> DeleteSystemTableConfigurationAsResult(DeleteSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteSystemTableConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.SystemTableConfiguration` · Source: `src/AmazonAthena/Api/Sys
 - **Signature**: `GetSystemTableConfiguration(GetSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetSystemTableConfigurationError>> GetSystemTableConfigurationAsResult(GetSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSystemTableConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.SystemTableConfiguration` · Source: `src/AmazonAthena/Api/Sys
 - **Signature**: `UpdateSystemTableConfiguration(UpdateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateSystemTableConfigurationError>> UpdateSystemTableConfigurationAsResult(UpdateSystemTableConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSystemTableConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

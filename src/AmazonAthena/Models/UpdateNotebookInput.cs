@@ -29,8 +29,9 @@ public record UpdateNotebookInput
     /// <summary>
     /// The notebook content type. Currently, the only valid type is IPYNB.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "IPYNB";
+    public string Type { get; private init; } = "IPYNB";
 
     /// <summary>
     /// The active notebook session ID. Required if the notebook has an active session.

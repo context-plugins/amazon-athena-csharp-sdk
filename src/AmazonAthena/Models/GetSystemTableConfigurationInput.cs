@@ -8,8 +8,9 @@ public record GetSystemTableConfigurationInput
     /// <summary>
     /// The system table configuration to retrieve. The only accepted value is ALL.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("TableName")]
-    public string TableName { get; } = "ALL";
+    public string TableName { get; private init; } = "ALL";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

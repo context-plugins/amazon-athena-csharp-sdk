@@ -8,8 +8,9 @@ public record SystemTableStatus
     /// <summary>
     /// The name of the system table, such as QUERY_EXECUTIONS.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("TableName")]
-    public string TableName { get; } = "QUERY_EXECUTIONS";
+    public string TableName { get; private init; } = "QUERY_EXECUTIONS";
 
     /// <summary>
     /// Indicates whether the system table is enabled for the account.

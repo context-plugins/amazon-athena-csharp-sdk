@@ -36,8 +36,9 @@ public record ImportNotebookInput
     /// <summary>
     /// The notebook content type. Currently, the only valid type is IPYNB.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "IPYNB";
+    public string Type { get; private init; } = "IPYNB";
 
     /// <summary>
     /// A URI that specifies the Amazon S3 location of a notebook file in ipynb format.

@@ -18,8 +18,9 @@ public record CreateSystemTableConfigurationInput
     /// <summary>
     /// The system table configuration to create. The only accepted value is ALL, the reserved keyword that enables all system tables for the account.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("TableName")]
-    public string TableName { get; } = "ALL";
+    public string TableName { get; private init; } = "ALL";
 
     /// <summary>
     /// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.

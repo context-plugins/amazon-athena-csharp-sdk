@@ -21,8 +21,9 @@ public record QueryResultsS3AccessGrantsConfiguration
     /// <summary>
     /// The authentication type used for Amazon S3 access grants. Currently, only DIRECTORY_IDENTITY is supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("AuthenticationType")]
-    public string AuthenticationType { get; } = "DIRECTORY_IDENTITY";
+    public string AuthenticationType { get; private init; } = "DIRECTORY_IDENTITY";
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
